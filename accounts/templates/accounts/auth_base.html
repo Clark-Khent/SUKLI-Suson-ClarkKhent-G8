@@ -1,0 +1,21 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<main class="auth-layout">
+    <aside class="auth-brand">
+        <div class="brand"><span class="brand-mark">₱</span> SUKLI</div>
+        <div class="brand-story">
+            <span class="eyebrow">MINDFUL MONEY HABITS</span>
+            <h1>Small expenses.<br>Big picture.</h1>
+            <p>Know where your money went, one everyday purchase at a time.</p>
+            <div class="brand-note"><span class="note-dot"></span> A little awareness goes a long way.</div>
+        </div>
+        <span class="brand-footer">SUKLI · Personal expense awareness</span>
+    </aside>
+    <section class="auth-main">
+        <div class="auth-card">
+            <div class="mobile-brand brand"><span class="brand-mark">₱</span> SUKLI</div>
+            {% block auth_content %}{% endblock %}
+        </div>
+    </section>
+</main>
+{% endblock %}

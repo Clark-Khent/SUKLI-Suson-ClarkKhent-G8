@@ -1,0 +1,14 @@
+{% extends 'accounts/auth_base.html' %}
+{% block title %}SUKLI | Login{% endblock %}
+{% block auth_content %}
+<span class="eyebrow green-text">YOUR ACCOUNT</span>
+<h2>Welcome back</h2>
+<p class="muted intro">Log in to your SUKLI account to get started.</p>
+{% include 'accounts/messages.html' %}
+<form method="post">
+    {% csrf_token %}
+    {% include 'accounts/form_fields.html' %}
+    <button class="btn btn-primary full" type="submit">Log in <span aria-hidden="true">→</span></button>
+</form>
+<p class="auth-switch">New to SUKLI? <a href="{% url 'register' %}">Create an account</a></p>
+{% endblock %}

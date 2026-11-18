@@ -1,0 +1,25 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<div class="app-layout">
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">₱</span> SUKLI</a>
+        <div class="workspace-label">{% if user.role == 'ADMIN' %}ADMIN WORKSPACE{% else %}PERSONAL WORKSPACE{% endif %}</div>
+        <nav aria-label="Main navigation" class="navigation">
+            <a href="{% url 'dashboard' %}" class="nav-link {% block dashboard_active %}{% endblock %}"><span aria-hidden="true">▦</span> Overview</a>
+            <a href="{% url 'profile' %}" class="nav-link {% block profile_active %}{% endblock %}"><span aria-hidden="true">◎</span> My profile</a>
+            {% if user.role == 'ADMIN' and user.is_staff %}<a href="{% url 'admin:index' %}" class="nav-link"><span aria-hidden="true">⚙</span> Administration</a>{% endif %}
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-account"><span class="avatar">{{ user.username|slice:':1'|upper }}</span><div><strong>{{ user.username }}</strong><small>{{ user.get_role_display }}</small></div></div>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="logout-btn">Log out <span aria-hidden="true">↗</span></button></form>
+        </div>
+    </aside>
+    <main class="app-main">
+        <header class="topbar"><span>{% block breadcrumb %}Overview{% endblock %}</span><span class="role-chip">{{ user.get_role_display }} account</span></header>
+        <div class="page-content">
+            {% include 'accounts/messages.html' %}
+            {% block page %}{% endblock %}
+        </div>
+    </main>
+</div>
+{% endblock %}
