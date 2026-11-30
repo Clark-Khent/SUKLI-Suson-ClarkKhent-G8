@@ -1,0 +1,38 @@
+{% extends 'accounts/dashboard_base.html' %}
+{% load static %}
+{% block title %}SUKLI | My Expenses{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'expenses/css/expenses.css' %}">{% endblock %}
+{% block breadcrumb %}My Expenses{% endblock %}
+{% block expenses_active %}active{% endblock %}
+{% block page %}
+<div class="page-heading expense-heading">
+  <div><span class="eyebrow green-text">SPENDING JOURNAL</span><h1>My expenses</h1><p class="muted">A record of the everyday things you buy.</p></div>
+  <a class="btn btn-primary" href="{% url 'expenses:create' %}">+ Record expense</a>
+</div>
+<section class="expense-stats" aria-label="Expense summary">
+  <div class="expense-stat"><span>Total recorded spending</span><strong>₱{{ total|floatformat:2 }}</strong></div>
+  <div class="expense-stat"><span>Expense records</span><strong>{{ expense_count }}</strong></div>
+</section>
+<section class="expense-panel">
+  <h2>Expense history</h2>
+  {% if expenses %}
+  <div class="expense-table-wrapper">
+    <table class="expense-table">
+      <thead><tr><th scope="col">Purchase</th><th scope="col">Category</th><th scope="col">Date</th><th scope="col">Amount</th><th scope="col">Actions</th></tr></thead>
+      <tbody>
+      {% for expense in expenses %}
+        <tr>
+          <td><strong>{{ expense.title }}</strong>{% if expense.notes %}<small>{{ expense.notes|truncatechars:65 }}</small>{% endif %}</td>
+          <td>{{ expense.get_category_display }}</td><td>{{ expense.expense_date|date:"M j, Y" }}</td>
+          <td class="money">₱{{ expense.amount|floatformat:2 }}</td>
+          <td class="expense-actions"><a href="{% url 'expenses:edit' expense.pk %}">Edit</a> <a class="danger-link" href="{% url 'expenses:delete' expense.pk %}">Delete</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="expense-empty"><strong>No expenses recorded yet.</strong><p class="muted">Start with your most recent purchase.</p><a href="{% url 'expenses:create' %}" class="btn btn-primary">Record first expense</a></div>
+  {% endif %}
+</section>
+{% endblock %}
