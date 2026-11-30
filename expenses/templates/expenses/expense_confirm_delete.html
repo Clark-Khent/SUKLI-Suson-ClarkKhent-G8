@@ -1,0 +1,17 @@
+{% extends 'accounts/dashboard_base.html' %}
+{% load static %}
+{% block title %}SUKLI | Delete Expense{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'expenses/css/expenses.css' %}">{% endblock %}
+{% block breadcrumb %}My Expenses / Delete{% endblock %}
+{% block expenses_active %}active{% endblock %}
+{% block page %}
+<div class="page-heading"><h1>Delete expense?</h1><p class="muted">This cannot be undone.</p></div>
+<section class="expense-panel expense-form-panel">
+  <p>Are you sure you want to delete <strong>{{ expense.title }}</strong> (₱{{ expense.amount|floatformat:2 }})?</p>
+  <form method="post" class="form-actions">
+    {% csrf_token %}
+    <button class="btn danger-button" type="submit">Yes, delete expense</button>
+    <a class="btn btn-outline" href="{% url 'expenses:list' %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}
