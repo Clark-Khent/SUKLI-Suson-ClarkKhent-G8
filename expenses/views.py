@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Sum
 from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_http_methods
 
 from .forms import ExpenseForm
 from .models import Expense
@@ -20,6 +20,7 @@ def user_role_required(request):
 
 
 @login_required
+@require_GET
 def expense_list(request):
     denied = user_role_required(request)
     if denied:
@@ -34,6 +35,7 @@ def expense_list(request):
 
 
 @login_required
+@require_http_methods(["GET", "POST"])
 def expense_create(request):
     denied = user_role_required(request)
     if denied:
@@ -54,6 +56,7 @@ def expense_create(request):
 
 
 @login_required
+@require_http_methods(["GET", "POST"])
 def expense_update(request, pk):
     denied = user_role_required(request)
     if denied:
@@ -72,6 +75,7 @@ def expense_update(request, pk):
 
 
 @login_required
+@require_http_methods(["GET", "POST"])
 def expense_delete(request, pk):
     denied = user_role_required(request)
     if denied:
